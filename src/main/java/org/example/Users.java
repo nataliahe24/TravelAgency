@@ -4,16 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Users {
-    private String name;
+    private final String name;
     private double balance;
+    private final List<Products> purchaseHistory;
 
     public Users(String name, double balance, List<Products> purchaseHistory) {
         this.name = name;
         this.balance = balance;
         this.purchaseHistory = purchaseHistory;
     }
-
-    public List<Products> purchaseHistory;
 
     public String getName() {
         return name;
