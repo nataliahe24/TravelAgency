@@ -2,12 +2,17 @@ package org.example;
 
 import java.util.List;
 
-public class Complex extends Products{
+public class Complex extends Accommodation {
     public List<House> units;
 
-    public Complex(double price, String description, List<House> units) {
-        super(price, description);
+    public Complex(double price, String description, String location, Integer nights, List<House> units) {
+        super(price, description, location, nights);
         this.units = units;
+    }
+
+    @Override
+    public double getPrice() {
+        return calculatePrice(units.size());
     }
 
     public double calculatePrice(int totalUnits) {

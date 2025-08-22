@@ -42,9 +42,9 @@ public class Main {
         List<House> mediumComplex = createHouseList(5, "Medium Complex");
         List<House> largeComplex = createHouseList(8, "Large Complex");
         
-        Complex small = new Complex(150000, "Small Residential", smallComplex);
-        Complex medium = new Complex(250000, "Medium Residential", mediumComplex);
-        Complex large = new Complex(400000, "Large Residential", largeComplex);
+        Complex small = new Complex(150000, "Small Residential", "Downtown", 7, smallComplex);
+        Complex medium = new Complex(250000, "Medium Residential", "Midtown", 7, mediumComplex);
+        Complex large = new Complex(400000, "Large Residential", "Uptown", 7, largeComplex);
         
         System.out.println("Small Complex (3 houses):");
         testComplexPricing(small, 3);
@@ -86,7 +86,7 @@ public class Main {
         House accommodation = new House(0, "Resort Stay", "Maldives", 7, 4);
         
         List<House> excursionHouses = createHouseList(2, "Excursion");
-        Complex excursions = new Complex(80000, "Island Tours", excursionHouses);
+        Complex excursions = new Complex(80000, "Island Tours", "Maldives", 1, excursionHouses);
         
         List<Products> vacation = new ArrayList<>();
         vacation.add(flight);
@@ -140,7 +140,7 @@ public class Main {
         
         System.out.println("Testing complex with 0 units:");
         List<House> emptyComplex = new ArrayList<>();
-        Complex empty = new Complex(100000, "Empty Complex", emptyComplex);
+        Complex empty = new Complex(100000, "Empty Complex", "Test Location", 1, emptyComplex);
         System.out.printf("Empty complex price: $%.0f%n", empty.calculatePrice(0));
         
         System.out.println("\n=== ALL TESTS COMPLETED ===");
